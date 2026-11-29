@@ -11,11 +11,12 @@
  done
  # Desktop file
  mkdir -p %{buildroot}%{_datadir}/applications
-@@ -80,6 +80,6 @@
+@@ -82,7 +82,7 @@
  %license COPYING
  %{_bindir}/%{name}
  %{_datadir}/applications/net.86box.86Box.desktop
 -%{_datadir}/icons/hicolor/*/apps/%{name}.png
 +%{_datadir}/icons/hicolor/*/apps/net.86box.86Box.png
+ %{_datadir}/metainfo/net.86box.86Box.metainfo.xml
  
  %changelog

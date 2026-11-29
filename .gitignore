@@ -27,6 +27,7 @@ _service:*
 
 # Controle do scmsync/obs_scm trazido pela expansão de links do Factory
 # (no OBS esses pacotes têm só _link/project.diff)
+/86Box/_service
 /cherrytree/_scmsync.obsinfo
 /cherrytree/_service
 /cherrytree/_servicedata
