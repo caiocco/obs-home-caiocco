@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Mon Nov  9 01:34:42 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov  9 01:34:42 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Do not run fdupes on appconfig/appmanager: the launchers are
   identical placeholder files named after their action, and as
@@ -27,7 +27,7 @@ Mon Nov  9 01:34:42 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   until dtsession is up. Require xprop.
 
 -------------------------------------------------------------------
-Sun Nov  8 22:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 22:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of CDE 2.5.3+git20261106.adb6cc6 (master snapshot),
   based on the spec in home:AndnoVember:test/cde

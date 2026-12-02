@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov  6 21:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 21:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of ximaging 1.9.3+git20261018.45d292f
   * Build with %optflags and the distribution linker flags,

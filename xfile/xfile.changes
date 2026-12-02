@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sun Nov  8 23:15:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 23:15:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add xfile-cde-font-resource.patch: under CDE the global *Font
   resource from dtsession was applied to the file list's Xft
@@ -7,7 +7,7 @@ Sun Nov  8 23:15:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   XmStringWidth at startup; reload such renditions as Xft
 
 -------------------------------------------------------------------
-Fri Nov  6 20:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 20:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of xfile 1.2.1+git20260914.ab96ebd
   * Build with %optflags and the distribution linker flags

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Tue Nov 10 05:01:45 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Nov 10 05:01:45 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.2.11
   * Fix wrong cursor position inside archives in Brief View (#3055)
@@ -11,7 +11,7 @@ Tue Nov 10 05:01:45 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   still ships Lazarus 3.6)
 
 -------------------------------------------------------------------
-Sat Nov  7 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov  7 12:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Double Commander 1.2.10 for openSUSE Leap 16.0
   * Build against Lazarus 3.6 from openSUSE:Backports:SLE-16.0

@@ -1,7 +1,7 @@
 #
 # spec file for package xpad
 #
-# Copyright (c) 2026 Caio
+# Copyright (c) 2026 Caio César Ortega
 # Based on the Fedora xpad spec (https://src.fedoraproject.org/rpms/xpad),
 # MIT License.
 #

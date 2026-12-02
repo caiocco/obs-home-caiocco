@@ -4,7 +4,7 @@
  Source1:        x-%{name}.desktop
  Source2:        x-%{name}-gz.desktop
  Source3:        x-treepad.desktop
-+# PATCH-FIX-OPENSUSE treeline-system-style.patch caiocco@yahoo.com.br -- only force Fusion for TreeLine's own color themes, so the Qt style from qt6ct/KDE is used
++# PATCH-FIX-OPENSUSE treeline-system-style.patch pacotes@c3plan.xyz -- only force Fusion for TreeLine's own color themes, so the Qt style from qt6ct/KDE is used
 +Patch0:         treeline-system-style.patch
  BuildRequires:  fdupes
  BuildRequires:  hicolor-icon-theme
@@ -64,7 +64,7 @@
 +++ b/treeline.changes	2026-11-08 18:54:20.145236506 -0300
 @@ -1,4 +1,15 @@
  -------------------------------------------------------------------
-+Sun Nov  8 21:54:20 UTC 2026 - caiocco <caiocco@yahoo.com.br>
++Sun Nov  8 21:54:20 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 +
 +- home:caiocco: add treeline-system-style.patch: TreeLine always
 +  forced the Fusion style, ignoring the Qt style set in qt6ct/KDE.

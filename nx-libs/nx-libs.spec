@@ -628,7 +628,7 @@ rm -f %{buildroot}%{_datadir}/man/man1/nxdialog.1*
 
 
 %changelog
-* Sun Nov 08 2026 caiocco <caiocco@yahoo.com.br> 3.5.99.27
+* Sun Nov 08 2026 Caio César Ortega <pacotes@c3plan.xyz> 3.5.99.27
 - Update to 3.5.99.27 (GitHub tag tarball); keep the openSUSE
   adjustments of home:ithod:x2go (xfont2, nxdialog left out)
 

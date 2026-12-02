@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov 13 23:08:22 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 23:08:22 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add mowitz-center-on-parent.patch: MwCenter() (alert, list,
   input, file selector and Siag form dialogs) centred dialogs on the
@@ -9,7 +9,7 @@ Fri Nov 13 23:08:22 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   (falling back to the screen centre) and kept inside the screen
 
 -------------------------------------------------------------------
-Fri Nov 13 19:06:19 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 19:06:19 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add mowitz-selection-utf8.patch: MwSelectionToLatin1() and
   MwLatin1ToUtf8() convert selection text between UTF-8 and the
@@ -21,7 +21,7 @@ Fri Nov 13 19:06:19 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   own buffer (Xt freed it, then MwTextField freed it again)
 
 -------------------------------------------------------------------
-Fri Nov 13 17:11:57 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 17:11:57 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add mowitz-xft-antialias.patch and build --with-xft: document glyphs
   are drawn antialiased through Xft/FreeType from the same URW Type 1
@@ -31,7 +31,7 @@ Fri Nov 13 17:11:57 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   an empty box (zero line height) until something had drawn with it
 
 -------------------------------------------------------------------
-Fri Nov 13 16:53:20 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 16:53:20 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - mowitz-xim-latin1.patch: share the input context with XawM through
   a quark-based XContext; in the C locale take composed Latin-1
@@ -44,7 +44,7 @@ Fri Nov 13 16:53:20 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   MwRichtext
 
 -------------------------------------------------------------------
-Fri Nov 13 15:52:40 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 15:52:40 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add mowitz-xim-latin1.patch: Mowitz keeps text in ISO 8859-1, but
   XmbLookupString returns UTF-8 in today's locales, so Richtext
@@ -53,7 +53,7 @@ Fri Nov 13 15:52:40 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   on one shared XIM, filter dead keys and return Latin-1
 
 -------------------------------------------------------------------
-Fri Nov 13 14:29:28 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 14:29:28 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add mowitz-64bit-colors.patch: c.red * 0xffff overflowed int and
   was sign-extended into unsigned long, so white and other bright
@@ -68,7 +68,7 @@ Fri Nov 13 14:29:28 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 - Drop the empty NEWS file from the docs
 
 -------------------------------------------------------------------
-Fri Nov 13 13:33:18 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 13:33:18 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Mowitz 0.3.1, built against XawM
 - Add mowitz-gcc15.patch: missing includes (GCC 15)

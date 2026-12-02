@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sun Nov  8 08:54:16 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 08:54:16 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Sync with openSUSE:Factory (2.54.0)
 - Lower the ocaml-rpm-macros requirement to 20231101: Leap 16.0 ships

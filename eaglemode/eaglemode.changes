@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sat Nov  7 01:42:54 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Sat Nov  7 01:42:54 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Make abiword and gedit Recommends instead of Requires: abiword
   is not available on Leap 16.0, and both are only optional

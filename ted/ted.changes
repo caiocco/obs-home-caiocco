@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov 13 20:10:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 20:10:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-motif-xft-ruler-text.patch: with an Xft render
   table the Motif rulers and the "Page n/n, Section n/n" status
@@ -9,7 +9,7 @@ Fri Nov 13 20:10:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   antialiased like the rest of the GUI
 
 -------------------------------------------------------------------
-Fri Nov 13 19:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 19:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-motif-format-tool-size.patch: with an Xft render
   table Motif sizes an XmText as XmNcolumns times the font's
@@ -21,7 +21,7 @@ Fri Nov 13 19:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   as Ted-gtk already does
 
 -------------------------------------------------------------------
-Fri Nov 13 17:40:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 17:40:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-gtk-ibeam-cursor.patch: Ted-gtk created the I-beam
   document cursor but never put it on the text area, so the pointer
@@ -30,7 +30,7 @@ Fri Nov 13 17:40:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   (the rulers keep the arrow)
 
 -------------------------------------------------------------------
-Fri Nov 13 16:40:20 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 16:40:20 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add a Brazilian Portuguese spelling dictionary (pt_BR.dfa) to
   ted-spell: upstream ted_pt_BR.tar.gz is a UI translation only.
@@ -45,7 +45,7 @@ Fri Nov 13 16:40:20 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - BuildRequires: myspell-pt_BR, python3-base
 
 -------------------------------------------------------------------
-Fri Nov 13 12:48:11 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 12:48:11 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-motif-center-on-pointer-monitor.patch: the Motif
   VendorShell always sets a program-specified position of 0,0, so
@@ -56,7 +56,7 @@ Fri Nov 13 12:48:11 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   wins)
 
 -------------------------------------------------------------------
-Fri Nov 13 05:00:53 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 05:00:53 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Do not apply the upstream ted.gtkrc-2.0 compact styles: zeroed
   x/ythickness and 8px option menu indicators made the GTK Format
@@ -65,7 +65,7 @@ Fri Nov 13 05:00:53 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   original is installed as ted.gtkrc-2.0.upstream
 
 -------------------------------------------------------------------
-Fri Nov 13 04:53:16 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 04:53:16 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-motif-selection-format32.patch: on 64-bit the Motif
   version answered TARGETS selection requests (e.g. from a
@@ -76,7 +76,7 @@ Fri Nov 13 04:53:16 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   copied pixmaps
 
 -------------------------------------------------------------------
-Fri Nov 13 04:36:40 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 04:36:40 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add ted-2.23-motif-xft-default-font.patch: the Motif version
   crashed at startup when the widget font came from an Xft
@@ -91,7 +91,7 @@ Fri Nov 13 04:36:40 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   on every option menu (also squeezed the print dialog)
 
 -------------------------------------------------------------------
-Fri Nov 13 04:09:18 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 04:09:18 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Ted 2.23 (last upstream release, 2013)
   * Ted is built twice: Motif (/usr/bin/Ted, main package) and

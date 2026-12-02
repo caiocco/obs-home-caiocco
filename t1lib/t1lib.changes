@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov 13 14:25:57 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 14:25:57 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add t1lib-5.1.2-searchpath-overflow.patch: intT1_GetFileSearchPath()
   from t1lib-5.1.2-segfault.patch always wrote a NUL at offset 900 of

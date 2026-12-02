@@ -86,9 +86,9 @@ Osmo is a handy personal organizer which includes:
 %{_mandir}/man1/%{name}.1%{?ext_man}
 
 %changelog
-* Sat Jun 07 2025 Caio <caiocco@yahoo.com.br> - 0.4.5-2
+* Sat Jun 07 2025 Caio César Ortega <pacotes@c3plan.xyz> - 0.4.5-2
 - Add openSUSE Leap 16.0 support
 
-* Thu Jan 16 2025 Caio <caio@localhost> - 0.4.5-1
+* Thu Jan 16 2025 Caio César Ortega <pacotes@c3plan.xyz> - 0.4.5-1
 - Initial package for openSUSE
 - Fixed infinite loop issues in calendar and GUI

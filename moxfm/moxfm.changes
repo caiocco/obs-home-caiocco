@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Thu Nov 12 21:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Thu Nov 12 21:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add moxfm-modern-defaults.patch, modernizing the default
   configuration copied to ~/.moxfm:
@@ -19,7 +19,7 @@ Thu Nov 12 21:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   ximaging
 
 -------------------------------------------------------------------
-Thu Nov 12 19:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Thu Nov 12 19:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of moxfm 1.0.1+git20260915.e81d6c2 from Thomas
   Adam's repository

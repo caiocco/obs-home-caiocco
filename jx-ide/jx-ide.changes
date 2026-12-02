@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Mon Nov 23 22:53:46 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Mon Nov 23 22:53:46 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Generate the reflex scanners before the parallel make: code/*Scanner.h
   is a side effect of the %.cpp : %.ll rule, so *Styler.o could be
@@ -7,12 +7,12 @@ Mon Nov 23 22:53:46 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   (all subdirectories: Code Medic keeps its scanners in shared/)
 
 -------------------------------------------------------------------
-Tue Nov 17 05:32:29 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Nov 17 05:32:29 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add BuildRequires clang19: lldb-devel pulls clang-tools, whose /usr/bin/clang is now also provided by updated clang15/clang17 (unresolvable choice)
 
 -------------------------------------------------------------------
-Fri Nov  6 15:15:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 15:15:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of JX IDE 7.1.5+git20260824.22f6718
   * Subpackages code-crusader, code-medic and code-mill

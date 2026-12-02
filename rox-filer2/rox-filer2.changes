@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sun Nov  8 23:56:15 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Sun Nov  8 23:56:15 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add rox-filer2-compact-modern-toolbar.patch: drop the hardcoded
   48px height and 5px borders of the Modern UI navigation toolbar
@@ -7,14 +7,14 @@ Sun Nov  8 23:56:15 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
   about 20px shorter
 
 -------------------------------------------------------------------
-Sun Nov  8 23:30:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 23:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Move the translations (ROX-Filer and rox-find catalogues and the
   translated manuals) to a new rox-filer2-lang subpackage, with no
   Supplements, so it is installed only on request
 
 -------------------------------------------------------------------
-Fri Nov  6 18:30:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 18:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Rox-Filer2 2.14.0-6
   * Build with Meson; install the AppDir runtime in /usr/lib/rox-filer2

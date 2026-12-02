@@ -15,14 +15,14 @@
 +++ fvwm2.changes
 @@ -1,4 +1,18 @@
  -------------------------------------------------------------------
-+Thu Nov 12 18:56:51 UTC 2026 - caiocco <caiocco@yahoo.com.br>
++Thu Nov 12 18:56:51 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 +
 +- Add fvwm2-string-names.patch: convert STRING (ISO 8859-1) window
 +  and icon names to the locale encoding. In a UTF-8 locale, titles
 +  like "Título" set by xterm and Xt/Motif clients showed as "T?tulo".
 +
 +-------------------------------------------------------------------
-+Thu Nov 12 18:36:58 UTC 2026 - caiocco <caiocco@yahoo.com.br>
++Thu Nov 12 18:36:58 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 +
 +- Add fvwm2-title-offset.patch: center the title text also when
 +  TitleStyle Height makes the title bar smaller than the font height

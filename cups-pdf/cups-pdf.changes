@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov 13 18:55:43 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Fri Nov 13 18:55:43 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Use the local CUPS socket instead of localhost in %post/%postun: over TCP lpadmin prompted for root's password, hanging zypper with an invisible prompt. Run lpadmin under setsid with stdin from /dev/null so it can never prompt.
 

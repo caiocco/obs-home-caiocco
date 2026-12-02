@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sat Nov 21 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov 21 12:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add tkdesk-num-lbs.patch: file browsers opened with the default 3
   listboxes, ignoring both the number saved in _layout and
@@ -7,7 +7,7 @@ Sat Nov 21 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   constructor options only after the listboxes are built)
 
 -------------------------------------------------------------------
-Fri Nov 13 03:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov 13 03:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of TkDesk 2.0
   * Upstream patches 2.0p1 and 2.0p2 plus the Debian 2.0-14 patch

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Fri Nov  6 17:10:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 17:10:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of FVWM-Crystal 3.7.6+git20260923.0ac6f21
   * Ship a restricted sudoers file (power management commands only)

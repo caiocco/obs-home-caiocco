@@ -1,11 +1,11 @@
 -------------------------------------------------------------------
-Sun Nov  8 17:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 17:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - README.SUSE, 90-sheepshaver.conf: SheepShaver-jit also needs the
   SELinux boolean mmap_low_allowed on Leap 16
 
 -------------------------------------------------------------------
-Sun Nov  8 17:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 17:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Ship two binaries: SheepShaver (MEM_BULK, no JIT; runs out of the
   box) and SheepShaver-jit (real addressing + JIT; needs
@@ -16,20 +16,20 @@ Sun Nov  8 17:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 - ExclusiveArch: x86_64
 
 -------------------------------------------------------------------
-Sun Nov  8 17:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 17:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Use -DMEM_BULK (as the Windows port does) instead of direct
   addressing, which crashed at boot with a New World ROM (Mac OS 8.6)
 
 -------------------------------------------------------------------
-Sun Nov  8 17:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 17:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Build with --enable-addressing=direct: the default real addressing
   maps page zero and fails with "Cannot map Low Memory Globals"
   unless vm.mmap_min_addr is 0
 
 -------------------------------------------------------------------
-Sun Nov  8 16:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 16:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package, built from the kanjitalk755/macemu fork (the
   maintained upstream; also used by Debian) at commit f532be3d

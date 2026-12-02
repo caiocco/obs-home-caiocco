@@ -1,5 +1,5 @@
 From ccc143619f87bbd8283736ed7546d1da01865a9c Mon Sep 17 00:00:00 2001
-From: caiocco <caiocco@yahoo.com.br>
+From: Caio César Ortega <pacotes@c3plan.xyz>
 Date: Thu, 12 Nov 2026 15:53:26 -0300
 Subject: [PATCH] Imakefile: honour DESTDIR when installing data files
 

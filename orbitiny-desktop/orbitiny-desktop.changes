@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sat Nov  7 18:11:05 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov  7 18:11:05 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Load the panel plugins straight from /usr/lib64/orbitiny/plugins:
   the plugins.d symlink copied into ~/.config was made relative by
@@ -9,7 +9,7 @@ Sat Nov  7 18:11:05 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   give up ("Unable to create .../orbitiny-panel.d")
 
 -------------------------------------------------------------------
-Sat Nov  7 16:50:34 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov  7 16:50:34 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Link the panel plugins with -z lazy: they reference symbols that
   are never defined (upstream relies on lazy binding), so with the
@@ -17,7 +17,7 @@ Sat Nov  7 16:50:34 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   came up empty
 
 -------------------------------------------------------------------
-Sat Nov  7 15:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov  7 15:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Rework the installation layout:
   * programs in /usr/libexec/orbitiny (the install directory must be
@@ -30,7 +30,7 @@ Sat Nov  7 15:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   * release_notes.txt as documentation
 
 -------------------------------------------------------------------
-Sat Nov  7 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sat Nov  7 12:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.0 Pilot X (Release 5E), git commit 4d5ba1d; upstream
   has now published the source code of the Release 5 series
@@ -48,7 +48,7 @@ Sat Nov  7 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 - The data tarball (orbitiny-data-pilotx5e) now matches the code
 
 -------------------------------------------------------------------
-Fri Nov  6 22:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Fri Nov  6 22:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Orbitiny Desktop 1.0 Pilot X (Release 3B),
   git commit b053290; the Release 5B source code is not in the

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Sun Nov 15 13:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov 15 13:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add firewalld zone "yggdrasil" (target DROP, no services, no
   interface bound) and README.SUSE explaining how to bind it to a
@@ -10,14 +10,14 @@ Sun Nov 15 13:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   fixed IfName for the firewall zone
 
 -------------------------------------------------------------------
-Sun Nov 15 12:30:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov 15 12:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Build with CGO_ENABLED=1 (BuildRequires gcc): CGO_ENABLED=0 with
   -buildmode=pie produced static-pie binaries (rpmlint
   statically-linked-binary); now linked against glibc
 
 -------------------------------------------------------------------
-Sun Nov 15 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov 15 12:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of yggdrasil-go 0.5.15 for openSUSE Leap 16.0
   * Own spec; Go modules vendored from the v0.5.15 tag (vendor.tar.zst)

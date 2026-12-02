@@ -1,11 +1,11 @@
 -------------------------------------------------------------------
-Tue Dec  1 22:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Dec  1 22:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Follow Factory's packaging: move gmget to its own subpackage and
   build the lgrsyncd sync server as a new subpackage
 
 -------------------------------------------------------------------
-Tue Dec  1 21:20:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Dec  1 21:20:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - update to 2.0.5
   * Fixed: import may duplicate trashed bookmarks; existing duplicates
@@ -23,7 +23,7 @@ Tue Dec  1 21:20:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - drop lagrange-sdl3-gamepad-init.patch (fixed upstream in 2.0.4)
 
 -------------------------------------------------------------------
-Mon Nov 16 12:48:09 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Mon Nov 16 12:48:09 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - update to 2.0.3
   * Added Preferences > Appearance > Square corners
@@ -37,7 +37,7 @@ Mon Nov 16 12:48:09 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - lagrange-sdl3-gamepad-init.patch is still needed (not fixed upstream)
 
 -------------------------------------------------------------------
-Tue Nov 10 05:01:43 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Nov 10 05:01:43 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - update to 2.0.2
   * Fixed remote bookmarks not visible in the sidebar
@@ -47,7 +47,7 @@ Tue Nov 10 05:01:43 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - lagrange-sdl3-gamepad-init.patch is still needed (not fixed upstream)
 
 -------------------------------------------------------------------
-Sun Nov  8 05:59:56 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 05:59:56 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add lagrange-sdl3-gamepad-init.patch: SDL3's SDL_Init() returns
   true on success, so the gamepad subsystem was treated as failed and
@@ -55,7 +55,7 @@ Sun Nov  8 05:59:56 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   draw_MainWindow() when a gamepad was connected
 
 -------------------------------------------------------------------
-Sun Nov  8 05:30:52 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 05:30:52 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - update to 2.0.0
   - New features: end-to-end encrypted sync of user data, paginated

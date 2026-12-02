@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Tue Dec  1 21:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+Tue Dec  1 21:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.46.1
   * Import contributed Chinese translation; GUI help opens the
@@ -11,13 +11,13 @@ Tue Dec  1 21:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - Patches still apply (offsets only)
 
 -------------------------------------------------------------------
-Mon Nov 23 21:45:31 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov 23 21:45:31 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Actually verify the upstream tarball signature: check the .asc
   against recoll.keyring with gpg in %prep (BuildRequires gpg2)
 
 -------------------------------------------------------------------
-Mon Nov 23 18:37:58 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov 23 18:37:58 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.46.0
   * Optional MeCab text analyser for Japanese text
@@ -30,7 +30,7 @@ Mon Nov 23 18:37:58 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 - Refresh patches (offsets only)
 
 -------------------------------------------------------------------
-Sun Nov  8 23:02:21 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 23:02:21 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add recoll-respect-platform-font.patch: recoll-common.qss forced
   "* { font-size: 12pt; }" on the whole GUI, overriding the Qt font
@@ -38,7 +38,7 @@ Sun Nov  8 23:02:21 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   instead (still scaled by the "whole UI scale" preference)
 
 -------------------------------------------------------------------
-Sun Nov  8 08:57:57 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Sun Nov  8 08:57:57 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.44.2
   https://www.recoll.org/pages/release-1.44.html

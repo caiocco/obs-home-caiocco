@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Mon Nov 23 23:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov 23 23:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of vault-tasks 2.0.4
   * vendor.tar.zst made with "cargo vendor" (Rust 1.98, Leap 16.0)

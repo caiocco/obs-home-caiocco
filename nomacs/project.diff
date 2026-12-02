@@ -4,7 +4,7 @@
  Group:          Productivity/Graphics/Viewers
  URL:            https://nomacs.org/
  Source0:        https://github.com/nomacs/%{name}/archive/%{version}.tar.gz#/%{name}-%{version}.tar.gz
-+# PATCH-FIX-OPENSUSE nomacs-respect-platform-font.patch caiocco@yahoo.com.br -- scale nomacs' fixed 11pt-based font sizes to the system Qt font size (qt5ct/qt6ct)
++# PATCH-FIX-OPENSUSE nomacs-respect-platform-font.patch pacotes@c3plan.xyz -- scale nomacs' fixed 11pt-based font sizes to the system Qt font size (qt5ct/qt6ct)
 +Patch0:         nomacs-respect-platform-font.patch
  BuildRequires:  cmake >= 2.8
  BuildRequires:  fdupes
@@ -40,7 +40,7 @@
 +++ b/nomacs.changes	2026-11-15 13:34:52.180840930 -0300
 @@ -1,4 +1,17 @@
  -------------------------------------------------------------------
-+Sun Nov 15 16:34:52 UTC 2026 - caiocco <caiocco@yahoo.com.br>
++Sun Nov 15 16:34:52 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 +
 +- home:caiocco: add nomacs-respect-platform-font.patch: nomacs'
 +  base stylesheet forces an 11pt UI font (and widgets hardcode

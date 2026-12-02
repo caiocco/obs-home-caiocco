@@ -1,5 +1,5 @@
 -------------------------------------------------------------------
-Mon Nov  9 14:20:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov  9 14:20:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Replace outwiker-respect-gtk-theme.patch with
   outwiker-avoid-dark-gtk-theme.patch: GTK_THEME is no longer set
@@ -9,7 +9,7 @@ Mon Nov  9 14:20:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
   preference is turned off.  An explicit GTK_THEME is respected.
 
 -------------------------------------------------------------------
-Mon Nov  9 14:10:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
+Mon Nov  9 14:10:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of OutWiker 4.1.0.982 (tag 4.1.0-stable),
   replacing the Flatpak
