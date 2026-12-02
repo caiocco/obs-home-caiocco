@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:40:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+
+- Update to 2.2.0
+  * Inline rename in file, search and directory panels
+  * Optional expandable folders in detailed file lists; item count
+    shown in the size column of folders
+  * Compare a pair of files or folders selected across both panels
+  * Natural sorting menu item; .hidden files honoured as in Nautilus
+  * Open With menu chooses applications by MIME type
+  * Root mode works with su; automount uses an autostart file
+  * Escape no longer quits the applications
+  * Many memory leak and memory fault fixes; faster UTF-8 checks
+  * Fix unresponsive UI with slow file systems, bookmark sync between
+    instances, popup menus not closing on Wayland and icon alignment
+
+-------------------------------------------------------------------
 Sat Nov  7 12:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 
 - Initial package of xfe 2.1.13 for openSUSE Leap 16.0

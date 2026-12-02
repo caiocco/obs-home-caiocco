@@ -10,7 +10,7 @@
 #
 
 Name:           xfe
-Version:        2.1.13
+Version:        2.2.0
 Release:        0
 Summary:        X File Explorer, a lightweight file manager for X11
 License:        GPL-2.0-or-later
