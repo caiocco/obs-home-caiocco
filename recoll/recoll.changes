@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+
+- Update to 1.46.1
+  * Import contributed Chinese translation; GUI help opens the
+    manual in the right language if available
+  * GUI: fix Preview search having no preset terms when a side
+    filter was set before the search
+  * Fix temporary files left around when running soffice on big
+    spreadsheets or Apple Pages documents
+- Patches still apply (offsets only)
+
+-------------------------------------------------------------------
 Mon Nov 23 21:45:31 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 
 - Actually verify the upstream tarball signature: check the .asc
