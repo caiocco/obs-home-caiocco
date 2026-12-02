@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Wed Dec  2 03:38:59 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Also generate the .l reflex scanners before the parallel make (CTreeScanner.h was still missing in code/CTree.cpp now and then), in Code Medic's backend/gdb/ and in JX's libjexpr too
+
+-------------------------------------------------------------------
 Mon Nov 23 22:53:46 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Generate the reflex scanners before the parallel make: code/*Scanner.h

@@ -188,19 +188,25 @@ popd
 pushd JX/tools/compile_jstrings
 $JXMAKE "$JXOPT" install
 popd
+# *Scanner.h is a side effect of the %%.cpp : %%.l / %%.ll rules and no
+# target depends on it, so generate the scanners before the parallel
+# make (race: "fatal error: CTreeScanner.h")
+make_scanners() {
+  local s
+  s=$(find . \( -name '*.ll' -o -name '*.l' \) -printf '%%P\n' | sed -E 's/\.ll?$/.cpp/')
+  if [ -n "$s" ]; then $JXMAKE "$JXOPT" $s; fi
+}
+
 for d in libjcore libjx libjfs libjexpr libj2dplot; do
-  (cd JX/$d && $JXMAKE "$JXOPT")
+  (cd JX/$d && make_scanners && $JXMAKE "$JXOPT")
 done
 
 # Code Crusader, Code Medic, Code Mill
 for a in code_crusader code_medic code_mill; do
   pushd jx-ide/$a
   makemake
-  # *Scanner.h is a side effect of the %.cpp : %.ll rule and no target
-  # depends on it, so generate the scanners first (parallel make race);
-  # they live in code/ (Code Crusader) and shared/ (Code Medic)
-  scanners=$(find . -name '*.ll' -printf '%%P\n' | sed 's/\.ll$/.cpp/')
-  [ -n "$scanners" ] && $JXMAKE "$JXOPT" $scanners
+  # scanners in code/ (Code Crusader), shared/ and backend/gdb/ (Code Medic)
+  make_scanners
   $JXMAKE "$JXOPT"
   popd
 done
