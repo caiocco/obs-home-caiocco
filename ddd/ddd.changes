@@ -12,8 +12,9 @@ Tue Dec  1 21:50:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 - Use the signed GNU tarball and verify it in %prep (ddd.keyring)
 - Rebase ddd-paths.patch (new metainfodir)
 - Install the AppStream metainfo; point its launchable at ddd.desktop
-- Add dddlogo34.jpg and dddlogo35.jpg from the DDD-3.5.0-RELEASE tag:
-  the release tarball lacks the manuals' title page logos
+- Add dddlogo34.jpg, dddlogo35.jpg and fdl-1.3.texi from the
+  DDD-3.5.0-RELEASE tag: the release tarball lacks these files,
+  which the manuals need
 
 -------------------------------------------------------------------
 Sat Nov  7 14:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
