@@ -1,8 +1,6 @@
-diff --git i/ddd/Makefile.am w/ddd/Makefile.am
-index de1efc4e..c8a082f4 100644
---- i/ddd/Makefile.am
-+++ w/ddd/Makefile.am
-@@ -49,12 +49,10 @@ SUFFIXES = .C .c .Y .L .txt .xbm .xbmxx .xpm .xpmxx \
+--- a/ddd/Makefile.am	2026-11-18 17:27:56.000000000 -0300
++++ b/ddd/Makefile.am	2026-12-01 21:12:33.040271381 -0300
+@@ -49,13 +49,11 @@
  	   .fig .jpg .png .gif .pdf $(IMGEXT)
  
  # Shared data installation
@@ -12,12 +10,13 @@ index de1efc4e..c8a082f4 100644
 +dddappdir     = $(pkgdatadir)/@ddd@
  desktopdir    = @DDD_XDG_DATADIR@/applications
  iconsdir      = @DDD_XDG_DATADIR@/pixmaps
+ metainfodir   = @DDD_XDG_DATADIR@/metainfo
 -ddddocdir     = $(dddrootdir)/doc
 -infodir       = $(dddrootdir)/info
  
  
- # -----------------------------------------------------------------------------
-@@ -1191,7 +1189,7 @@ man_MANS = ddd.1
+ 
+@@ -1188,7 +1186,7 @@
  ddd.1:	ddd.man 
  	cp ddd.man ddd.1
  
@@ -26,17 +25,15 @@ index de1efc4e..c8a082f4 100644
  xml_DATA = $(top_builddir)/ddd/default.xml
  
  # -----------------------------------------------------------------------------
-@@ -1487,5 +1485,4 @@ desktop_DATA = $(srcdir)/ddd.desktop
+@@ -1490,5 +1488,4 @@
  
- icons_DATA = $(srcdir)/../icons/ddd.png
+ metainfo_DATA = $(srcdir)/../metainfo/org.gnu.ddd.metainfo.xml
  
 -ddddoc_DATA = $(srcdir)/../doc/NEWS $(srcdir)/../doc/COPYING \
 -	      $(srcdir)/../doc/CREDITS $(builddocdir)/ddd.info.txt
 +doc_DATA = $(builddocdir)/ddd.info.txt
-diff --git i/themes/Makefile.am w/themes/Makefile.am
-index 3a32dc2b..8a6f269d 100644
---- i/themes/Makefile.am
-+++ w/themes/Makefile.am
+--- a/themes/Makefile.am	2026-05-20 09:59:40.000000000 -0300
++++ b/themes/Makefile.am	2026-12-01 21:12:14.290978774 -0300
 @@ -31,7 +31,7 @@
  
  
@@ -46,10 +43,8 @@ index 3a32dc2b..8a6f269d 100644
  
  # -----------------------------------------------------------------------------
  # DDD themes.
-diff --git i/vsllib/Makefile.am w/vsllib/Makefile.am
-index 563a5a70..0ae93db2 100644
---- i/vsllib/Makefile.am
-+++ w/vsllib/Makefile.am
+--- a/vsllib/Makefile.am	2026-05-20 09:59:41.000000000 -0300
++++ b/vsllib/Makefile.am	2026-12-01 21:12:14.291978843 -0300
 @@ -30,7 +30,7 @@
  # or send a mail to the DDD developers <ddd@gnu.org>.
  

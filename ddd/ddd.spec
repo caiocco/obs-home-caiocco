@@ -13,21 +13,21 @@
 # published by the Open Source Initiative.
 #
 # Based on home:bberberov:develop:Multi/ddd, modified for home:caiocco
-# (pinned eickeler/DDD snapshot, -doc subpackage).
+# (GNU release tarball with signature check, -doc subpackage).
 #
 
-%define gitdate 20261102
-%define gitcommit 12f6459
-
 Name:           ddd
-Version:        3.4.1+git%{gitdate}.%{gitcommit}
+Version:        3.5.0
 Release:        0
 Summary:        Data Display Debugger, a graphical front end for GDB
 License:        GPL-3.0-or-later AND LGPL-3.0-or-later
 Group:          Development/Tools/Debuggers
 URL:            https://www.gnu.org/software/ddd/
-# git archive of https://github.com/eickeler/DDD.git, commit %%{gitcommit}
-Source0:        %{name}-%{version}.tar.xz
+Source0:        https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.gz
+Source1:        https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.gz.sig
+# Michael J. Eager's key E887C942F9895E7703EB0AD490A0A77AD2D68C29 from
+# https://ftp.gnu.org/gnu/gnu-keyring.gpg
+Source2:        %{name}.keyring
 # Install shared data in /usr/share/ddd instead of /usr/share/ddd-VERSION,
 # and the docs in %%{_docdir}/ddd (from home:bberberov:develop:Multi)
 Patch0:         ddd-paths.patch
@@ -37,6 +37,7 @@ BuildRequires:  bison
 BuildRequires:  fdupes
 BuildRequires:  flex
 BuildRequires:  gcc-c++
+BuildRequires:  gpg2
 BuildRequires:  hicolor-icon-theme
 BuildRequires:  libtool
 BuildRequires:  make
@@ -78,11 +79,16 @@ This package contains the DDD manual and the DDD themes manual in HTML,
 PDF and PostScript formats.
 
 %prep
+export GNUPGHOME=$(mktemp -d)
+gpg --batch --quiet --import %{SOURCE2}
+gpg --batch --verify %{SOURCE1} %{SOURCE0}
 %autosetup -p1 -n %{name}-%{version}
 # config.texi is generated, make sure the docs wait for it
 sed -i \
 	-e 's@$(srcdir)/ddd.texi $(srcdir)/ddd-themes.texi@$(srcdir)/ddd.texi $(srcdir)/ddd-themes.texi $(srcdir)/config.texi@' \
 	ddd/Makefile.am
+# The desktop file is installed as ddd.desktop
+sed -i 's@>org.gnu.ddd.desktop<@>ddd.desktop<@' metainfo/org.gnu.ddd.metainfo.xml
 
 %build
 autoreconf -fiv
@@ -118,6 +124,7 @@ rm -f %{buildroot}%{_infodir}/dir
 %{_datadir}/%{name}/
 %{_datadir}/applications/%{name}.desktop
 %{_datadir}/icons/hicolor/48x48/apps/%{name}.png
+%{_datadir}/metainfo/org.gnu.ddd.metainfo.xml
 %{_datadir}/pixmaps/%{name}.png
 %{_infodir}/ddd*
 %{_mandir}/man1/ddd.1%{?ext_man}

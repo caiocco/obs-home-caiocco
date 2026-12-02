@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:50:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+
+- Update to the 3.5.0 release (from the 3.4.1+git20261102 snapshot)
+  * Pixel inspector data display powered by Gnuplot (OpenCV, CImg,
+    Eigen, Armadillo and more); graph scaling and mini-map
+  * Source view syntax highlighting, source code tabs, high
+    resolution icons and glyphs
+  * Modernized GUI with dark mode, FreeType fonts and classic Motif
+    style; Reload in the File menu; --dlog option
+  * ~/.ddd/settings.xml for non-GUI settings
+- Use the signed GNU tarball and verify it in %prep (ddd.keyring)
+- Rebase ddd-paths.patch (new metainfodir)
+- Install the AppStream metainfo; point its launchable at ddd.desktop
+
+-------------------------------------------------------------------
 Sat Nov  7 14:00:00 UTC 2026 - caiocco <caiocco@yahoo.com.br>
 
 - Initial package of ddd 3.4.1+git20261102.12f6459 for openSUSE
