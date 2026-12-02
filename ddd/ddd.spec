@@ -28,6 +28,9 @@ Source1:        https://ftp.gnu.org/gnu/%{name}/%{name}-%{version}.tar.gz.sig
 # Michael J. Eager's key E887C942F9895E7703EB0AD490A0A77AD2D68C29 from
 # https://ftp.gnu.org/gnu/gnu-keyring.gpg
 Source2:        %{name}.keyring
+# The release tarball lacks the title page logos used by the manuals
+Source3:        https://raw.githubusercontent.com/eickeler/DDD/DDD-%{version}-RELEASE/ddd/PICS/dddlogo34.jpg
+Source4:        https://raw.githubusercontent.com/eickeler/DDD/DDD-%{version}-RELEASE/ddd/PICS/dddlogo35.jpg
 # Install shared data in /usr/share/ddd instead of /usr/share/ddd-VERSION,
 # and the docs in %%{_docdir}/ddd (from home:bberberov:develop:Multi)
 Patch0:         ddd-paths.patch
@@ -83,6 +86,7 @@ export GNUPGHOME=$(mktemp -d)
 gpg --batch --quiet --import %{SOURCE2}
 gpg --batch --verify %{SOURCE1} %{SOURCE0}
 %autosetup -p1 -n %{name}-%{version}
+cp -p %{SOURCE3} %{SOURCE4} ddd/PICS/
 # config.texi is generated, make sure the docs wait for it
 sed -i \
 	-e 's@$(srcdir)/ddd.texi $(srcdir)/ddd-themes.texi@$(srcdir)/ddd.texi $(srcdir)/ddd-themes.texi $(srcdir)/config.texi@' \
