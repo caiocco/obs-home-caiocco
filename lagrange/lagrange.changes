@@ -1,4 +1,22 @@
 -------------------------------------------------------------------
+Tue Dec  1 21:20:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+
+- update to 2.0.5
+  * Fixed: import may duplicate trashed bookmarks; existing duplicates
+    are removed
+  * Improved speed of importing bookmarks
+- 2.0.4:
+  * Switching away from the reader tab restores the previous sidebar mode
+  * Trackpad sensitivity setting extended to 4x
+  * Fixed crash when launching with a gamepad connected
+  * Fixed mouse hover misbehaving when a gamepad is connected
+  * Fixed potential crash when playing WAV audio
+  * Fixed issues with trashed bookmarks during sync/import
+  * Fixed disambiguating Tinylog subscriptions with the same author
+  * Linux: improved system dark/light mode detection at launch
+- drop lagrange-sdl3-gamepad-init.patch (fixed upstream in 2.0.4)
+
+-------------------------------------------------------------------
 Mon Nov 16 12:48:09 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 
 - update to 2.0.3

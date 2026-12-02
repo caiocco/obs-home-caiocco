@@ -20,14 +20,12 @@
 %define tui_app_id fi.skyjake.clagrange
 
 Name:           lagrange
-Version:        2.0.3
+Version:        2.0.5
 Release:        0
 Summary:        Desktop GUI client for browsing Geminispace
 License:        BSD-2-Clause
 URL:            https://gmi.skyjake.fi/lagrange
 Source0:        https://github.com/skyjake/lagrange/releases/download/v%{version}/%{name}-%{version}.tar.gz
-# PATCH-FIX-UPSTREAM SDL3 SDL_Init() returns true on success; fixes crash with a gamepad connected
-Patch0:         lagrange-sdl3-gamepad-init.patch
 BuildRequires:  cmake >= 3.15
 BuildRequires:  gcc-c++
 BuildRequires:  libunistring-devel
