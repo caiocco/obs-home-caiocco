@@ -62,6 +62,19 @@ Requires:       %{name} = %{version}
 %description -n clagrange
 Clagrange is a TUI client for browsing Geminispace.
 
+%package -n gmget
+Summary:        A simple curl-like tool for making Gemini requests
+
+%description -n gmget
+gmget is a simple curl-like tool for making Gemini requests on the command line
+using Lagrange's identities and user data.
+
+%package -n lgrsyncd
+Summary:        sync server for Lagrange's user data
+
+%description -n lgrsyncd
+lgrsyncd is the sync server for Lagrange's user data sync.
+
 %prep
 %autosetup -p1
 
@@ -69,10 +82,11 @@ Clagrange is a TUI client for browsing Geminispace.
 %cmake \
     -DTFDN_ENABLE_SSE41=NO \
     -DENABLE_TUI=YES
-%cmake_build
+%cmake_build all lgrsyncd
 
 %install
 %cmake_install
+%cmake_install -C sync
 %suse_update_desktop_file %{gui_app_id} WebBrowser
 %suse_update_desktop_file %{tui_app_id} WebBrowser
 
@@ -80,7 +94,6 @@ Clagrange is a TUI client for browsing Geminispace.
 %license LICENSE.md
 %doc README.md AUTHORS.md
 %{_bindir}/%{name}
-%{_bindir}/gmget
 %{_datadir}/applications/%{gui_app_id}.desktop
 %dir %{_datadir}/icons/hicolor
 %dir %{_datadir}/icons/hicolor/256x256
@@ -98,5 +111,12 @@ Clagrange is a TUI client for browsing Geminispace.
 %dir %{_datadir}/icons/hicolor/256x256
 %dir %{_datadir}/icons/hicolor/256x256/apps
 %{_datadir}/icons/hicolor/256x256/apps/%{tui_app_id}.png
+
+%files -n gmget
+%{_bindir}/gmget
+
+%files -n lgrsyncd
+%{_bindir}/lgrsyncd
+%doc sync/lgrsyncd.service.example
 
 %changelog

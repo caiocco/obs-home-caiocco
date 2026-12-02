@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Tue Dec  1 22:30:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
+
+- Follow Factory's packaging: move gmget to its own subpackage and
+  build the lgrsyncd sync server as a new subpackage
+
+-------------------------------------------------------------------
 Tue Dec  1 21:20:00 UTC 2026 - Caio César Ortega <caiocco@yahoo.com.br>
 
 - update to 2.0.5
