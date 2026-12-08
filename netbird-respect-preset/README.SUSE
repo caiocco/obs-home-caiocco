@@ -1,0 +1,28 @@
+netbird-respect-preset
+======================
+
+The NetBird RPM from pkgs.netbird.io does not ship a systemd unit. Its
+%post runs "netbird service install" and "netbird service start", which
+write /etc/systemd/system/netbird.service and enable and start it on
+every install AND every upgrade (the upgrade path uninstalls and
+reinstalls the unit, so a previous "systemctl disable" is lost). The
+systemd presets are never consulted.
+
+This package undoes that with RPM triggers on netbird:
+
+- %triggerprein (before netbird's %pre) records whether netbird.service
+  was enabled and active in /run/netbird-respect-preset.state;
+- %triggerin (after netbird's %post) puts the service back in that
+  state: disabled stays disabled, stopped stays stopped.
+
+On a first install of netbird (no unit before), "systemctl preset
+netbird.service" decides instead, and the service is stopped if the
+preset leaves it disabled. To have it enabled by default, add a preset
+such as /etc/systemd/system-preset/80-netbird.preset with:
+
+    enable netbird.service
+
+Installing this package does not touch an existing netbird.service; it
+acts only on later netbird installs and upgrades. If both are installed
+in the same transaction, the triggers may not see netbird's first
+install; run "systemctl preset netbird.service" by hand if needed.
