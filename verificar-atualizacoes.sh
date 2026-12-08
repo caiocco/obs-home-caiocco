@@ -52,6 +52,8 @@ declare -A REPOLOGY=(
 	[system-g]=-
 	[jx-ide]=-
 	[hackneyed]=-
+	# pacote local, sem upstream
+	[netbird-respect-preset]=-
 	# cada distribuição usa um esquema de versão diferente (1.0.2, 2.23.1, 3066...)
 	[treesheets]=-
 	# é o fork NEdit Classic (alx210/nedit-classic); o "nedit" do Repology é o original
