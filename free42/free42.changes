@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 3.5.5
+  * Fixed parameter type checks for PUTM and [FIND]
+  * CLP of the current program now stops program execution
+
+-------------------------------------------------------------------
 Mon Nov 23 18:37:58 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - update to 3.5.4

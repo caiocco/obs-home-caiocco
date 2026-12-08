@@ -10,7 +10,7 @@
 #
 
 Name:           peazip
-Version:        11.4.0
+Version:        11.5.0
 Release:        0
 Summary:        File manager and archiver
 License:        LGPL-3.0-only AND Zlib

@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 2026.12.01
+  * EXEPACK handling works again (was enabled only for OS/FREE builds)
+  * Voodoo (OpenGL): triangles and fast fills clipped to the clip
+    rectangle
+  * PC-98: INT 18h AH=1Bh (KCG access mode) implemented
+  * DOS: no endless loop on a damaged device header chain
+  * DOS: AMIS (INT 2Dh) interface with UTF-8 clipboard provider, and
+    new [dos] option "utf8 file names"
+
+-------------------------------------------------------------------
 Sun Nov  8 04:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of DOSBox-X 2026.10.01 (SDL2 build), based on

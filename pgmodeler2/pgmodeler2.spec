@@ -26,7 +26,7 @@
 %global __requires_exclude ^lib(canvas|cli|connector|core|gui|parsers|utils)\.so.*$
 
 Name:           pgmodeler2
-Version:        2.0.0
+Version:        2.0.1
 Release:        0
 Summary:        PostgreSQL Database Modeler, 2.x Community edition
 License:        GPL-3.0-only
@@ -73,8 +73,6 @@ User interface translations for pgModeler 2.
 
 %prep
 %autosetup -p1 -n %{upname}-%{version}
-# Upstream hard-codes clang on Linux; use the distribution compiler
-sed -i '/set(CMAKE_C\(XX\)\?_COMPILER \/usr\/bin\/clang/d' BuildConfs.cmake
 
 %build
 %cmake \

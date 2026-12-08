@@ -16,7 +16,7 @@
 #
 
 Name:           dosbox-x
-Version:        2026.10.01
+Version:        2026.12.01
 Release:        0
 Summary:        DOS emulator derived from DOSBox
 License:        GPL-2.0-or-later

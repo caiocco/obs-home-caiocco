@@ -1,4 +1,11 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 1.46.2
+  * Fix a possible KDE desktop crash through the recoll krunner, caused
+    by select() with a very high file descriptor
+
+-------------------------------------------------------------------
 Tue Dec  1 21:30:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.46.1

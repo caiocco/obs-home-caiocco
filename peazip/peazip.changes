@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 11.5.0
+  * Customizable navigation side bar (Bookmarks, Filesystem and
+    History groups can be hidden)
+  * Improved handling of passwords and advanced archive filters;
+    PeaUtils supports more functions
+  * Range checking fully enabled; optional check of metacharacters
+  * Pea 1.35 (7z, zstd and brotli still come from the system)
+
+-------------------------------------------------------------------
 Sun Nov  8 05:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of PeaZip 11.4.0 for openSUSE Leap 16.0
