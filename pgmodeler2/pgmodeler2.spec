@@ -73,6 +73,8 @@ User interface translations for pgModeler 2.
 
 %prep
 %autosetup -p1 -n %{upname}-%{version}
+# Upstream hard-codes clang on Linux; use the distribution compiler
+sed -i '/set(CMAKE_C\(XX\)\?_COMPILER \/usr\/bin\/clang/d' BuildConfs.cmake
 
 %build
 %cmake \

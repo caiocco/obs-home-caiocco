@@ -13,7 +13,7 @@ Name:           free42
 Version:        3.5.5
 Release:        0
 Summary:        HP-42S calculator simulator
-License:        GPL-2.0-only AND BSD-3-Clause
+License:        (GPL-2.0-only OR GPL-3.0-only) AND GPL-3.0-or-later AND BSD-3-Clause
 Group:          Productivity/Scientific/Math
 URL:            https://thomasokken.com/free42/
 Source0:        https://thomasokken.com/free42/upstream/%{name}-nologo-%{version}.tgz
@@ -65,7 +65,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 install -d %{buildroot}%{_datadir}/%{name}/skins
 
 %files
-%license COPYING
+%license GPLv2 GPLv3
 %doc CREDITS HISTORY README gtk/README.txt
 %{_bindir}/free42dec
 %{_bindir}/free42bin

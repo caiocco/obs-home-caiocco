@@ -8,8 +8,6 @@ Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
   * Much faster loading and fewer canvas freezes in large models
   * Many fixes in undo/redo of relationships, form cancelling and
     reverse engineering of functions using pg* types
-- Drop the %prep sed that removed the hard-coded clang: upstream no
-  longer sets the compiler on Linux
 
 -------------------------------------------------------------------
 Sat Nov 14 12:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>

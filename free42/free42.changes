@@ -4,6 +4,9 @@ Tue Dec  8 14:35:26 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 - Update to 3.5.5
   * Fixed parameter type checks for PUTM and [FIND]
   * CLP of the current program now stops program execution
+- Free42 is now licensed under GPL version 2 or 3: COPYING replaced
+  by GPLv2 and GPLv3; License tag updated, also listing the
+  GPL-3.0-or-later WP34S math code in the decimal build
 
 -------------------------------------------------------------------
 Mon Nov 23 18:37:58 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
