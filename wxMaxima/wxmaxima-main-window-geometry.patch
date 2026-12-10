@@ -1,6 +1,6 @@
 --- a/src/wxMaxima.cpp
 +++ b/src/wxMaxima.cpp
-@@ -121,6 +121,7 @@
+@@ -130,6 +130,7 @@
  #include <wx/wfstream.h>
  #include <wx/zstream.h>
  #include <wx/persist/toplevel.h>
@@ -8,8 +8,8 @@
  #include <wx/sckstrm.h>
  #include <wx/txtstrm.h>
  #if wxUSE_WEBREQUEST
-@@ -1152,13 +1153,30 @@
-   if (!wxPersistenceManager::Get().RegisterAndRestore(this)) {
+@@ -1068,13 +1069,30 @@
+   if (!wxm::RegisterAndRestore(this)) {
      // We don't remember the window size from a previous wxMaxima run
      // => Make sure the window is at least half-way big enough to make sense.
 -    wxSize winSize = wxSize(wxSystemSettings::GetMetric(wxSYS_SCREEN_X) * .75,
@@ -41,7 +41,7 @@
    }
  
    if(GetWorksheet())
-@@ -3107,6 +3125,11 @@
+@@ -3278,6 +3296,11 @@
      return;
    }
    wxConfig::Get()->Write(wxS("lastPath"), m_lastPath);

@@ -1,5 +1,5 @@
---- wxMaxima.spec.orig	2026-11-11 23:36:34.046250917 -0300
-+++ wxMaxima.spec	2026-11-11 23:36:34.048251058 -0300
+--- wxMaxima.spec.orig	2026-12-09 22:31:50.630626366 -0300
++++ wxMaxima.spec	2026-12-09 22:31:50.633626583 -0300
 @@ -30,6 +30,16 @@
  Group:          Productivity/Scientific/Math
  URL:            https://wxmaxima-developers.github.io/wxmaxima/
@@ -12,7 +12,7 @@
 +# window from one monitor instead of the whole multi-monitor screen
 +Patch1:         wxmaxima-main-window-geometry.patch
 +# PATCH-FIX-OPENSUSE wxmaxima-config-dialog-icons.patch -- 32px instead of 64px icons in
-+# the configuration dialog; printer device icon instead of the theme action glyph
++# the configuration dialog
 +Patch2:         wxmaxima-config-dialog-icons.patch
  BuildRequires:  cmake >= 3.10
  BuildRequires:  doxygen
@@ -25,9 +25,9 @@
 +# Leap 16 has no sbcl; maxima there is built with the clisp backend only
 +BuildRequires:  maxima-exec-clisp
  BuildRequires:  ninja
+ BuildRequires:  pkgconfig
  BuildRequires:  po4a
- BuildRequires:  wxGTK3-devel >= 3.1.5
-@@ -91,7 +102,11 @@
+@@ -106,7 +117,11 @@
  # Needed, otherwise maxima tries to write to a dir without permissions
  export MAXIMA_USERDIR=./
  pushd ./%{__builddir}
