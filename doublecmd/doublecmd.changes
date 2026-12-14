@@ -1,4 +1,20 @@
 -------------------------------------------------------------------
+Mon Dec 14 17:14:38 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 1.2.12
+  * Drag and drop fixes under Qt6 and Wayland (also on toolbars);
+    CRLF separator in text/uri-list (#2920)
+  * Icon theme and MIME icon lookup honour XDG_DATA_DIRS/XDG_DATA_HOME
+    (#3077); multi-dot MIME globs no longer hijack .txt/.zip/.gz (#3110)
+  * Fix free space on sshfs-mounted drives (#552)
+  * Virtual Terminal: fix cursor movement and a division by zero
+  * Fix cm_ShowCmdLineHistory with hidden command line (#3239)
+  * Lua: new SysUtils.RunCommand and SysUtils.EscapeStr
+  * Lazarus 5.0 compatibility
+- doublecmd-lazarus3-thumbview-scroll.patch is still needed (Backports
+  still ships Lazarus 3.6)
+
+-------------------------------------------------------------------
 Tue Nov 10 05:01:45 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.2.11

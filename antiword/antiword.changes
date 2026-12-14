@@ -1,4 +1,16 @@
 -------------------------------------------------------------------
+Mon Dec 14 17:16:04 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 0.38.1 from the maintained fork (github.com/grobian/antiword);
+  the original site is gone
+  * Bounds checks for stylesheet, property, summary, piece table and
+    FKP reads in Word 1/2, DOS and 6/7/8 documents
+  * Stricter fix for CVE-2014-8123 (invalid PPS name size)
+  * Safe temporary files in kantiword; resource dir overridable
+- Drop 10_fix_buffer_overflow_wordole_c.patch (fixed upstream)
+- Package LICENSE and README.md
+
+-------------------------------------------------------------------
 Tue Jun  6 17:48:57 UTC 2023 - Christophe Marin <christophe@krop.fr>
 
 - Fix the X11 include

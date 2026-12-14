@@ -13,7 +13,7 @@
 #
 
 Name:           python-python-markdown-math
-Version:        0.9
+Version:        0.10
 Release:        0
 Summary:        Math extension for Python-Markdown
 License:        BSD-3-Clause

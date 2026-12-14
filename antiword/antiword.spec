@@ -17,14 +17,13 @@
 
 
 Name:           antiword
-Version:        0.37
+Version:        0.38.1
 Release:        0
 Summary:        A Free MS Word Reader for Linux and RISC OS
 License:        GPL-2.0-or-later
-URL:            http://www.winfield.demon.nl/
-Source0:        antiword-%{version}.tar.bz2
-# PATCH-FIX-UPSTREAM
-Patch0:         10_fix_buffer_overflow_wordole_c.patch
+# Original site (winfield.demon.nl) is gone; maintained fork by Fabian Groffen
+URL:            https://github.com/grobian/antiword
+Source0:        https://github.com/grobian/antiword/archive/refs/tags/v%{version}.tar.gz#/%{name}-%{version}.tar.gz
 BuildRequires:  gcc-c++
 BuildRequires:  glib2-devel
 BuildRequires:  pkgconfig
@@ -52,7 +51,8 @@ install -m 644 Resources/*.txt %{buildroot}/%{_datadir}/antiword
 install -m 644 Resources/fontnames %{buildroot}/%{_datadir}/antiword
 
 %files
-%doc Docs/*
+%license LICENSE
+%doc README.md Docs/*
 %{_bindir}/kantiword
 %{_bindir}/antiword
 %{_datadir}/antiword

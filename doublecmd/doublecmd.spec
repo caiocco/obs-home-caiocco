@@ -12,7 +12,7 @@
 %define commit  225ec86
 
 Name:           doublecmd
-Version:        1.2.11
+Version:        1.2.12
 Release:        0
 Summary:        Twin-panel (commander-style) file manager
 License:        GPL-2.0-or-later AND LGPL-2.0-or-later WITH Classpath-exception-2.0

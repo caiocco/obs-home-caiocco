@@ -86,6 +86,8 @@ declare -A IGNORAR=(
 	[lmms]="1.3.0~git2024.09.21"
 	# ebuild "live" do Gentoo (git master)
 	[yggdrasil-go]="9999"
+	# lançamentos só para macOS (a) e iOS (b, c); o fonte do Linux é o da 3.5.5
+	[free42]="3.5.5a 3.5.5b 3.5.5c"
 )
 
 # Série a acompanhar (prefixo de versão), para pacotes que fixam um ramo;
