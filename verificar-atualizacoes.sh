@@ -52,6 +52,8 @@ declare -A REPOLOGY=(
 	[system-g]=-
 	[jx-ide]=-
 	[hackneyed]=-
+	# só existe no Font Library (um único upload, 2015)
+	[chicagoflf-fonts]=-
 	# pacote local, sem upstream
 	[netbird-respect-preset]=-
 	# cada distribuição usa um esquema de versão diferente (1.0.2, 2.23.1, 3066...)
