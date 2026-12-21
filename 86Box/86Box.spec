@@ -23,6 +23,8 @@ Summary:        Emulator of x86-based machines based on PCem
 License:        GPL-2.0-or-later
 URL:            https://86box.net/
 Source0:        https://github.com/86Box/86Box/archive/refs/tags/v%{version}.tar.gz#/86Box-%{version}.tar.gz
+# PATCH-FIX-UPSTREAM 86Box-vmmanager-selection-text.patch pacotes@c3plan.xyz -- backport 91a875d5e4 + 0de544caff: readable text on the selected VM in the manager list
+Patch0:         86Box-vmmanager-selection-text.patch
 BuildRequires:  cmake >= 3.21
 BuildRequires:  extra-cmake-modules
 BuildRequires:  gcc-c++

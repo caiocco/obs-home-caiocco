@@ -1,0 +1,83 @@
+From: Caio César Ortega <pacotes@c3plan.xyz>
+Subject: VM manager: draw the selected VM's text in the highlighted text color
+
+Backport to 86Box 6.0 of two upstream commits by David Hrdlička:
+
+  91a875d5e4 Take the VM manager list and overview colors from the palette.
+  0de544caff Draw the VM list selection text in the colors of the item's state.
+
+The VM list drew the name and status of the selected VM in the regular
+text color on top of the highlight, so with a dark highlight (e.g. a CDE
+palette) the text was unreadable.  Only the list delegate parts are taken;
+the style-drawn selection from f18a410620 is not.
+
+---
+--- a/src/qt/qt_vmmanager_listviewdelegate.cpp
++++ b/src/qt/qt_vmmanager_listviewdelegate.cpp
+@@ -31,9 +31,6 @@
+     stopped_icon = QIcon(":/menuicons/qt/icons/acpi_shutdown.ico");
+     paused_icon  = QIcon(":/menuicons/qt/icons/pause.ico");
+     unknown_icon = QApplication::style()->standardIcon(QStyle::SP_MessageBoxQuestion);
+-
+-    highlight_color = QColor("#616161");
+-    bg_color        = QColor("#272727");
+ }
+ 
+ VMManagerListViewDelegate::~VMManagerListViewDelegate()
+@@ -43,10 +40,6 @@
+ VMManagerListViewDelegate::paint(QPainter *painter, const QStyleOptionViewItem &option,
+                                  const QModelIndex &index) const
+ {
+-    bool windows_light_mode = true;
+-#ifdef Q_OS_WINDOWS
+-    windows_light_mode = util::isWindowsLightTheme();
+-#endif
+     QStyleOptionViewItem opt(option);
+     initStyleOption(&opt, index);
+     const QPalette &palette(opt.palette);
+@@ -101,17 +94,23 @@
+     painter->setFont(opt.font);
+ 
+     // Draw the background
+-    if (opt.state & QStyle::State_Selected) {
++    const bool selected = (opt.state & QStyle::State_Selected);
++    // Pick the colors from the same group as the style does for the selection, so
++    // the text of an unfocused selection matches its inactive highlight
++    const QPalette::ColorGroup cg = !(opt.state & QStyle::State_Enabled) ? QPalette::Disabled
++                                  : (opt.state & QStyle::State_Active)   ? QPalette::Active
++                                                                         : QPalette::Inactive;
++    if (selected) {
+         // When selected, only draw the highlighted part until the horizontal separator
+         int  offset        = 2;
+         auto highlightRect = rect.adjusted(0, 0, 0, -offset);
+-        painter->fillRect(highlightRect, windows_light_mode ? palette.highlight().color() : highlight_color);
++        painter->fillRect(highlightRect, palette.color(cg, QPalette::Highlight));
+         // Then fill the remainder with the normal color
+         auto regularRect = rect.adjusted(0, rect.height() - offset, 0, 0);
+-        painter->fillRect(regularRect, windows_light_mode ? palette.light().color() : bg_color);
++        painter->fillRect(regularRect, palette.color(cg, QPalette::Base));
+     } else {
+         // Otherwise just draw the background color as usual
+-        painter->fillRect(rect, windows_light_mode ? palette.light().color() : bg_color);
++        painter->fillRect(rect, palette.color(cg, QPalette::Base));
+     }
+ 
+     // Draw bottom line. Last line gets a different color
+@@ -135,7 +134,7 @@
+     // If desired, font can be changed here
+     //    painter->setFont(f);
+     painter->setFont(opt.font);
+-    painter->setPen(palette.text().color());
++    painter->setPen(palette.color(cg, selected ? QPalette::HighlightedText : QPalette::Text));
+     painter->drawText(systemNameRect, Qt::TextSingleLine, opt.text);
+ 
+     // Draw status icon
+@@ -157,7 +156,7 @@
+ 
+     //    painter->setFont(opt.font);
+     painter->setFont(f);
+-    painter->setPen(palette.windowText().color());
++    painter->setPen(palette.color(cg, selected ? QPalette::HighlightedText : QPalette::WindowText));
+     painter->drawText(statusRect, Qt::TextSingleLine,
+                       index.data(VMManagerModel::Roles::ProcessStatusString).toString());
+ 
