@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 18:09:24 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Do not package the empty README
+
+-------------------------------------------------------------------
 Tue Dec 22 15:29:39 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to version 0.3.1
