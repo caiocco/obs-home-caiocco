@@ -1,48 +1,48 @@
---- a/qtgui/ssearch_w.cpp
-+++ b/qtgui/ssearch_w.cpp
-@@ -42,6 +42,10 @@
- #include <QListView>
- #include <QShortcut>
- #include <QRegularExpression>
+--- a/qtgui/guiutils.cpp
++++ b/qtgui/guiutils.cpp
+@@ -39,6 +39,10 @@
+ #include <QWidget>
+ #include <QFont>
+ #include <QStyleHints>
 +#include <QIcon>
 +#include <QImage>
 +#include <QPalette>
 +#include <QPixmap>
+ #endif
  
- #include "log.h"
- #include "guiutils.h"
-@@ -100,12 +104,74 @@
- // Visible rows for the completer listview
- static const int completervisibleitems = 20;
+ using std::vector;
+@@ -540,6 +544,65 @@
  
--void RclCompleterModel::init()
-+// Load a monochrome image as a transparency mask. Images which have no alpha channel are dark
-+// drawings on a light background: the lightest level becomes transparent, the darkest one opaque.
+ #ifdef BUILDING_RECOLLGUI
+ // Don't want this in the KDE plugins
++// Load a monochrome image as a transparency mask: the darker the drawing, the more opaque. Images
++// which have no alpha channel are drawn on a light background: the lightest level is taken as the
++// background and becomes transparent.
 +static QImage loadSymbolicMask(const QString& path)
 +{
 +    QImage img(path);
 +    if (img.isNull()) {
-+        LOGERR("SSearch: image loading failed: " << qs2utf8s(path) << "\n");
++        LOGERR("symbolicIcon: image loading failed: " << qs2utf8s(path) << "\n");
 +        return img;
 +    }
 +    const bool hasalpha = img.hasAlphaChannel();
 +    img = img.convertToFormat(QImage::Format_ARGB32);
-+    if (hasalpha) {
-+        return img;
-+    }
-+    int lo = 255, hi = 0;
++    int lo = 255, hi = hasalpha ? 255 : 0;
 +    for (int y = 0; y < img.height(); y++) {
 +        for (int x = 0; x < img.width(); x++) {
-+            int g = qGray(img.pixel(x, y));
-+            lo = qMin(lo, g);
-+            hi = qMax(hi, g);
++            const QRgb p = img.pixel(x, y);
++            if (qAlpha(p) == 0) {
++                continue;
++            }
++            lo = qMin(lo, qGray(p));
++            hi = qMax(hi, qGray(p));
 +        }
 +    }
 +    const int range = qMax(1, hi - lo);
 +    for (int y = 0; y < img.height(); y++) {
 +        for (int x = 0; x < img.width(); x++) {
-+            int g = qGray(img.pixel(x, y));
-+            img.setPixel(x, y, qRgba(0, 0, 0, (hi - g) * 255 / range));
++            const QRgb p = img.pixel(x, y);
++            img.setPixel(x, y, qRgba(0, 0, 0, qAlpha(p) * (hi - qGray(p)) / range));
 +        }
 +    }
 +    return img;
@@ -50,21 +50,17 @@
 +
 +// Paint a mask with the given color
 +static QPixmap tintMask(QImage img, const QColor& color)
- {
--    if (!clockPixmap.load(":/images/clock.png") ||
--        !interroPixmap.load(":/images/interro.png")) {
--        LOGERR("SSearch: pixmap loading failed\n");
++{
 +    for (int y = 0; y < img.height(); y++) {
 +        for (int x = 0; x < img.width(); x++) {
 +            img.setPixel(x, y, qRgba(color.red(), color.green(), color.blue(),
 +                                     qAlpha(img.pixel(x, y))));
 +        }
-     }
++    }
 +    return QPixmap::fromImage(img);
 +}
 +
-+// Build an icon which follows the text colors, so that it stays readable on light and dark themes
-+static QIcon symbolicIcon(const QString& path, const QPalette& pal, QPalette::ColorRole role)
++QIcon symbolicIcon(const QString& path, const QPalette& pal, QPalette::ColorRole role)
 +{
 +    const QImage mask = loadSymbolicMask(path);
 +    QIcon icon;
@@ -78,8 +74,107 @@
 +    return icon;
 +}
 +
-+void RclCompleterModel::init()
+ void applyStyle()
+ {
+     auto fn = path_cat(theconfig->getDatadir(), {"examples", "recoll-common.qss"});
+--- a/qtgui/recoll.h
++++ b/qtgui/recoll.h
+@@ -25,6 +25,10 @@
+ #include "rclutil.h"
+ 
+ #include <QString>
++#ifdef BUILDING_RECOLLGUI
++#include <QIcon>
++#include <QPalette>
++#endif
+ 
+ // Misc declarations in need of sharing between the UI files
+ 
+@@ -61,6 +65,11 @@
+ extern void startManual(const std::string& helpindex);
+ 
+ extern void applyStyle();
++#ifdef BUILDING_RECOLLGUI
++// Build an icon from a monochrome image, painted with a text color from the palette so that it stays
++// readable on light and dark themes. To be called again when the palette changes.
++extern QIcon symbolicIcon(const QString& path, const QPalette& pal, QPalette::ColorRole role);
++#endif
+ 
+ inline std::string qs2utf8s(const QString& qs)
+ {
+--- a/qtgui/rclmain_w.cpp
++++ b/qtgui/rclmain_w.cpp
+@@ -425,6 +425,11 @@
+         m_toolsTB->addAction(toolsDoc_HistoryAction);
+         m_toolsTB->addAction(toolsSpellAction);
+         m_toolsTB->addAction(actionQuery_Fragments);
++        // The palette changes when a style sheet (e.g. dark mode) is applied: see eventFilter()
++        if (auto but = m_toolsTB->widgetForAction(toolsSpellAction)) {
++            but->installEventFilter(this);
++        }
++        updateToolbarIcons();
+     }
+     int val;
+     if (!prefs.noToolbars) {
+@@ -447,6 +452,23 @@
+     }
+ }
+ 
++void RclMain::updateToolbarIcons()
 +{
++    if (auto but = m_toolsTB->widgetForAction(toolsSpellAction)) {
++        toolsSpellAction->setIcon(
++            symbolicIcon(":/images/spell.png", but->palette(), QPalette::ButtonText));
++    }
++}
++
++bool RclMain::eventFilter(QObject *target, QEvent *event)
++{
++    if (event->type() == QEvent::PaletteChange && m_toolsTB &&
++        target == m_toolsTB->widgetForAction(toolsSpellAction)) {
++        updateToolbarIcons();
++    }
++    return QMainWindow::eventFilter(target, event);
++}
++
+ void RclMain::setupStatusBar()
+ {
+     auto bar = statusBar();
+--- a/qtgui/rclmain_w.h
++++ b/qtgui/rclmain_w.h
+@@ -212,9 +212,13 @@
+ protected:
+     virtual void closeEvent(QCloseEvent *);
+     virtual void showEvent(QShowEvent *);
++    bool eventFilter(QObject *target, QEvent *event) override;
+ 
+ 
+ private:
++    // Repaint the monochrome toolbar icons with the button text color
++    void updateToolbarIcons();
++
+     SnippetsW      *m_snippets{0};
+     Preview        *curPreview{0};
+     AdvSearch      *asearchform{0};
+--- a/qtgui/ssearch_w.cpp
++++ b/qtgui/ssearch_w.cpp
+@@ -42,6 +42,8 @@
+ #include <QListView>
+ #include <QShortcut>
+ #include <QRegularExpression>
++#include <QIcon>
++#include <QPalette>
+ 
+ #include "log.h"
+ #include "guiutils.h"
+@@ -102,10 +104,13 @@
+ 
+ void RclCompleterModel::init()
+ {
+-    if (!clockPixmap.load(":/images/clock.png") ||
+-        !interroPixmap.load(":/images/interro.png")) {
+-        LOGERR("SSearch: pixmap loading failed\n");
+-    }
 +    setIconColors(QApplication::palette());
 +}
 +
@@ -90,7 +185,7 @@
  }
  
  int RclCompleterModel::rowCount(const QModelIndex &) const
-@@ -131,8 +197,8 @@
+@@ -131,8 +136,8 @@
  
      if (index.column() == 0) {
          if (role == Qt::DecorationRole) {
@@ -101,7 +196,7 @@
          } else {
              LOGDEB1("RclCompleterModel::data: return: " << qs2u8s(currentlist[index.row()].first) << "\n");
              return QVariant(currentlist[index.row()].first);
-@@ -249,6 +315,10 @@
+@@ -249,6 +254,10 @@
      onSearchTypeChanged(prefs.ssearchTyp);
      
      setupButtons();
@@ -112,10 +207,10 @@
      onNewShortcuts();
      connect(&SCBase::scBase(), SIGNAL(shortcutsChanged()),this, SLOT(onNewShortcuts()));
  }
-@@ -345,10 +415,28 @@
- // This is to avoid that if the user types Backspace or Del while we have inserted / selected the
- // current completion, the lineedit text goes back to what it was, the completion fires, and it
- // looks like nothing was typed. Disable the completion after Del or Backspace is typed.
+@@ -342,13 +351,31 @@
+     }
+ }
+ 
 +void SSearch::updateButtonIcons()
 +{
 +    historyPB->setIcon(
@@ -123,6 +218,9 @@
 +    menuPB->setIcon(symbolicIcon(":/images/menu.png", menuPB->palette(), QPalette::ButtonText));
 +}
 +
+ // This is to avoid that if the user types Backspace or Del while we have inserted / selected the
+ // current completion, the lineedit text goes back to what it was, the completion fires, and it
+ // looks like nothing was typed. Disable the completion after Del or Backspace is typed.
  bool SSearch::eventFilter(QObject *target, QEvent *event)
  {
 -    Q_UNUSED(target);

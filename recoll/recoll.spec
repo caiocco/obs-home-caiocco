@@ -27,7 +27,7 @@ Source2:        https://www.lesbonscomptes.com/pages/lesbonscomptes.gpg#/%{name}
 Patch0:         stop-recoll-truncating-metadata-to-150.patch
 # PATCH-FIX-OPENSUSE recoll-respect-platform-font.patch -- use the platform (qt5ct/qt6ct) font size instead of a fixed 12pt
 Patch1:         recoll-respect-platform-font.patch
-# PATCH-FIX-UPSTREAM recoll-symbolic-icons.patch -- paint the search bar and completion icons with the text color, without a background
+# PATCH-FIX-UPSTREAM recoll-symbolic-icons.patch -- paint the search bar, completion and spelling (toolbar) icons with the text color, without a background
 Patch2:         recoll-symbolic-icons.patch
 BuildRequires:  aspell-devel
 BuildRequires:  bison
