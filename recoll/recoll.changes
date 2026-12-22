@@ -5,7 +5,6 @@ Tue Dec 22 11:46:05 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
   * Fix uncaught timeout, size limit and cancel exceptions while
     reading data from the multi-document filters
   * GUI: clean exit when switching to another configuration
-  * Bundled chmlib: bounds and overflow checks for damaged CHM files
   * PDF filter: look for pdfdetach in the configured poppler
     directory
   * Initialize libxml2 once at startup
