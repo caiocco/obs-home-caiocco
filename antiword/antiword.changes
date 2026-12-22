@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:46:04 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 0.38.2
+  * Fix heap over-read on a PlcfLst smaller than its record count
+    (CVE-2026-111677)
+  * Keep the FKP and grpprl reads of Word 8 files inside their
+    buffers (CVE-2026-111678), and the same for Word 6/7 files
+
+-------------------------------------------------------------------
 Mon Dec 14 17:16:04 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 0.38.1 from the maintained fork (github.com/grobian/antiword);

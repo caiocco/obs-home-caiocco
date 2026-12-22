@@ -1,4 +1,19 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:46:06 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 0.5.16
+  * Routing fixes: link priorities are honoured when several links
+    reach the same peer, coordinates are updated on reconnection,
+    broken paths recover, refreshed paths no longer expire early
+  * Reduced memory usage
+  * InterfacePeers fails with an error if the socket cannot bind to
+    the interface; getPeers reports peers as up only after the
+    handshake
+  * Fix races when adding and removing peers quickly, and a deadlock
+    on immediate multicast announcements
+- Refresh vendor.tar.zst
+
+-------------------------------------------------------------------
 Sun Nov 15 13:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Add firewalld zone "yggdrasil" (target DROP, no services, no

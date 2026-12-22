@@ -11,7 +11,7 @@
 
 %define appname yggdrasil
 Name:           yggdrasil-go
-Version:        0.5.15
+Version:        0.5.16
 Release:        0
 Summary:        End-to-end encrypted IPv6 overlay mesh network
 License:        LGPL-3.0-only

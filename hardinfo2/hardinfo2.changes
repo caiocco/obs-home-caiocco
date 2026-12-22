@@ -1,4 +1,18 @@
 -------------------------------------------------------------------
+Tue Dec 22 11:46:04 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Update to 2.3.7
+  * Fix crash when refreshing the Environment page
+  * Decode up to 5 SPD memory profiles and show only the valid ones;
+    show video RAM information
+  * New live graph replaces uber-graph; ui-manager and stock icons
+    are no longer used
+  * Fixes for storage vendor, NVMe SMART, storage serial and kernel
+    parameters; memory leaks; updated translations
+- Rebase hardinfo2-no-background-themes.patch: the menus are now
+  built in shell/menu.c
+
+-------------------------------------------------------------------
 Mon Nov  9 05:00:00 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Initial package of Hardinfo2 2.3.1 for openSUSE Leap 16.0

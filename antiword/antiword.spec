@@ -17,7 +17,7 @@
 
 
 Name:           antiword
-Version:        0.38.1
+Version:        0.38.2
 Release:        0
 Summary:        A Free MS Word Reader for Linux and RISC OS
 License:        GPL-2.0-or-later

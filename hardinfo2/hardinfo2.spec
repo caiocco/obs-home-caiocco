@@ -10,7 +10,7 @@
 #
 
 Name:           hardinfo2
-Version:        2.3.1
+Version:        2.3.7
 Release:        0
 Summary:        System information and benchmark tool
 License:        GPL-2.0-or-later AND LGPL-2.1-or-later AND LGPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.1-only
