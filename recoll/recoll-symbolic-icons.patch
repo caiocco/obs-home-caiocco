@@ -1,0 +1,174 @@
+--- a/qtgui/ssearch_w.cpp
++++ b/qtgui/ssearch_w.cpp
+@@ -42,6 +42,10 @@
+ #include <QListView>
+ #include <QShortcut>
+ #include <QRegularExpression>
++#include <QIcon>
++#include <QImage>
++#include <QPalette>
++#include <QPixmap>
+ 
+ #include "log.h"
+ #include "guiutils.h"
+@@ -100,12 +104,74 @@
+ // Visible rows for the completer listview
+ static const int completervisibleitems = 20;
+ 
+-void RclCompleterModel::init()
++// Load a monochrome image as a transparency mask. Images which have no alpha channel are dark
++// drawings on a light background: the lightest level becomes transparent, the darkest one opaque.
++static QImage loadSymbolicMask(const QString& path)
++{
++    QImage img(path);
++    if (img.isNull()) {
++        LOGERR("SSearch: image loading failed: " << qs2utf8s(path) << "\n");
++        return img;
++    }
++    const bool hasalpha = img.hasAlphaChannel();
++    img = img.convertToFormat(QImage::Format_ARGB32);
++    if (hasalpha) {
++        return img;
++    }
++    int lo = 255, hi = 0;
++    for (int y = 0; y < img.height(); y++) {
++        for (int x = 0; x < img.width(); x++) {
++            int g = qGray(img.pixel(x, y));
++            lo = qMin(lo, g);
++            hi = qMax(hi, g);
++        }
++    }
++    const int range = qMax(1, hi - lo);
++    for (int y = 0; y < img.height(); y++) {
++        for (int x = 0; x < img.width(); x++) {
++            int g = qGray(img.pixel(x, y));
++            img.setPixel(x, y, qRgba(0, 0, 0, (hi - g) * 255 / range));
++        }
++    }
++    return img;
++}
++
++// Paint a mask with the given color
++static QPixmap tintMask(QImage img, const QColor& color)
+ {
+-    if (!clockPixmap.load(":/images/clock.png") ||
+-        !interroPixmap.load(":/images/interro.png")) {
+-        LOGERR("SSearch: pixmap loading failed\n");
++    for (int y = 0; y < img.height(); y++) {
++        for (int x = 0; x < img.width(); x++) {
++            img.setPixel(x, y, qRgba(color.red(), color.green(), color.blue(),
++                                     qAlpha(img.pixel(x, y))));
++        }
+     }
++    return QPixmap::fromImage(img);
++}
++
++// Build an icon which follows the text colors, so that it stays readable on light and dark themes
++static QIcon symbolicIcon(const QString& path, const QPalette& pal, QPalette::ColorRole role)
++{
++    const QImage mask = loadSymbolicMask(path);
++    QIcon icon;
++    if (mask.isNull()) {
++        return icon;
++    }
++    icon.addPixmap(tintMask(mask, pal.color(QPalette::Active, role)), QIcon::Normal);
++    icon.addPixmap(tintMask(mask, pal.color(QPalette::Disabled, role)), QIcon::Disabled);
++    icon.addPixmap(tintMask(mask, pal.color(QPalette::Active, QPalette::HighlightedText)),
++                   QIcon::Selected);
++    return icon;
++}
++
++void RclCompleterModel::init()
++{
++    setIconColors(QApplication::palette());
++}
++
++void RclCompleterModel::setIconColors(const QPalette& pal)
++{
++    clockIcon = symbolicIcon(":/images/clock.png", pal, QPalette::Text);
++    interroIcon = symbolicIcon(":/images/interro.png", pal, QPalette::Text);
+ }
+ 
+ int RclCompleterModel::rowCount(const QModelIndex &) const
+@@ -131,8 +197,8 @@
+ 
+     if (index.column() == 0) {
+         if (role == Qt::DecorationRole) {
+-            LOGDEB1("RclCompleterModel::data: returning pixmap\n");
+-            return index.row() < firstfromindex ? QVariant(clockPixmap) : QVariant(interroPixmap);
++            LOGDEB1("RclCompleterModel::data: returning icon\n");
++            return index.row() < firstfromindex ? QVariant(clockIcon) : QVariant(interroIcon);
+         } else {
+             LOGDEB1("RclCompleterModel::data: return: " << qs2u8s(currentlist[index.row()].first) << "\n");
+             return QVariant(currentlist[index.row()].first);
+@@ -249,6 +315,10 @@
+     onSearchTypeChanged(prefs.ssearchTyp);
+     
+     setupButtons();
++    // The palettes change when a style sheet (e.g. dark mode) is applied: see eventFilter()
++    historyPB->installEventFilter(this);
++    menuPB->installEventFilter(this);
++    updateButtonIcons();
+     onNewShortcuts();
+     connect(&SCBase::scBase(), SIGNAL(shortcutsChanged()),this, SLOT(onNewShortcuts()));
+ }
+@@ -345,10 +415,28 @@
+ // This is to avoid that if the user types Backspace or Del while we have inserted / selected the
+ // current completion, the lineedit text goes back to what it was, the completion fires, and it
+ // looks like nothing was typed. Disable the completion after Del or Backspace is typed.
++void SSearch::updateButtonIcons()
++{
++    historyPB->setIcon(
++        symbolicIcon(":/images/clock.png", historyPB->palette(), QPalette::ButtonText));
++    menuPB->setIcon(symbolicIcon(":/images/menu.png", menuPB->palette(), QPalette::ButtonText));
++}
++
+ bool SSearch::eventFilter(QObject *target, QEvent *event)
+ {
+-    Q_UNUSED(target);
+     LOGDEB1("SSearch::eventFilter: event\n");
++    if (event->type() == QEvent::PaletteChange) {
++        if (target == historyPB || target == menuPB) {
++            updateButtonIcons();
++        } else if (m_completer && target == m_completer->popup()) {
++            m_completermodel->setIconColors(m_completer->popup()->palette());
++        }
++        return false;
++    }
++    if (target == historyPB || target == menuPB) {
++        // Only watched for palette changes
++        return false;
++    }
+     if (event->type() != QEvent::KeyPress) {
+         return false;
+     }
+--- a/qtgui/ssearch_w.h
++++ b/qtgui/ssearch_w.h
+@@ -51,14 +51,16 @@
+     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
+     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
+     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;
++    // Repaint the row icons with the text colors from the popup palette
++    void setIconColors(const QPalette& pal);
+ public slots:
+     virtual void onPartialWord(int, const QString&, const QString&);
+ private:
+     void init();
+     std::vector<std::pair<QString, int>> currentlist;
+     int firstfromindex;
+-    QPixmap clockPixmap;
+-    QPixmap interroPixmap;
++    QIcon clockIcon;
++    QIcon interroIcon;
+     SSearch *m_parent{nullptr};
+ };
+ 
+@@ -119,6 +121,8 @@
+ private:
+     bool startSimpleSearch(const std::string& q, int maxexp = -1);
+     bool checkExtIndexes(const std::vector<std::string>& dbs);
++    // Repaint the button icons with the button text color
++    void updateButtonIcons();
+ 
+     RclCompleterModel *m_completermodel{nullptr};
+     QCompleter *m_completer{nullptr};

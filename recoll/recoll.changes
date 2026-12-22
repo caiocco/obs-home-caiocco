@@ -1,4 +1,9 @@
 -------------------------------------------------------------------
+Tue Dec 22 18:16:14 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
+
+- Add recoll-symbolic-icons.patch: paint the history button, menu button and completion list icons with the text color of the widget, without the opaque light background, so that they follow light and dark themes
+
+-------------------------------------------------------------------
 Tue Dec 22 11:46:05 UTC 2026 - Caio César Ortega <pacotes@c3plan.xyz>
 
 - Update to 1.46.3
